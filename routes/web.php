@@ -1,0 +1,21 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\LaundryController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/home', function () {
+    return redirect('/laundry');
+});
+
+Auth::routes();
+
+Route::middleware(['auth'])->group(function () {
+
+    Route::resource('laundry', LaundryController::class);
+
+});
